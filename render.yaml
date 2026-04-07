@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: podcast-transcriber
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server_segmented:app --bind 0.0.0.0:$PORT --timeout 900
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: FLASK_ENV
+        value: production
+      - key: SEGMENT_DURATION
+        value: 120
+    disk:
+      name: temp-data
+      mountPath: /tmp
+      sizeGB: 1
